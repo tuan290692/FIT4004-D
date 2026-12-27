@@ -4,9 +4,9 @@ Bài tập Project học phần **Cấu trúc dữ liệu và giải thuật** (
 
 ## Thông tin sinh viên
 
-- **Họ và tên:** `[Trần Anh Tuấn]`
-- **Mã sinh viên:** `[0379101073]`
-- **Lớp:** `[D0825HNCNA1]`
+- **Họ và tên:** Trần Anh Tuấn
+- **Mã sinh viên:** 0379101073
+- **Lớp:** D0825HNCNA1
 
 ---
 
@@ -19,23 +19,23 @@ Khi khởi động, chương trình tự nạp sẵn **8 đầu sách mẫu** (m
 ## Các chức năng chính và cấu trúc dữ liệu sử dụng
 
 1. **Quản lý sách (`DanhSachSach` – Danh sách liên kết đơn)**
-   - Thêm sách mới (có kiểm tra trùng mã sách và đồng bộ sang cây BST).
-   - Xóa sách theo mã sách (xóa đồng thời ở cả danh sách liên kết và cây BST).
-   - Tìm kiếm sách theo tên sách hoặc tên tác giả (không phân biệt hoa thường).
+   - Thêm sách mới (kiểm tra mã sách nguyên dương không trùng, tên sách/tác giả không để trống, năm xuất bản 1900–2026, số lượng > 0 và đồng bộ sang cây BST).
+   - Xóa sách theo mã sách (chặn xóa nếu sách đang có người mượn; xóa đồng thời ở cả danh sách liên kết và cây BST).
+   - Tìm kiếm sách theo tên sách hoặc tên tác giả (không phân biệt hoa thường, không cho nhập từ khóa rỗng).
    - Hiển thị toàn bộ danh sách sách hiện có.
 
 2. **Quản lý mượn sách (`HangDoiMuon` – Hàng đợi Queue, FIFO)**
-   - Đăng ký yêu cầu mượn sách vào cuối hàng đợi (`enqueue`).
-   - Xử lý yêu cầu ở đầu hàng đợi (`dequeue`), kiểm tra tồn kho và tự động trừ số lượng sách.
+   - Đăng ký yêu cầu mượn sách vào cuối hàng đợi (`enqueue`, kiểm tra tên người mượn không rỗng).
+   - Xử lý yêu cầu ở đầu hàng đợi (`dequeue`), kiểm tra tồn kho, tự động trừ số lượng sách và ghi nhận vào danh sách đang mượn (`dang_muon`).
    - Xem danh sách người đang chờ mượn.
 
 3. **Quản lý trả sách (`NganXepTra` – Ngăn xếp Stack, LIFO)**
-   - Ghi nhận lượt trả sách kèm thời gian trả lên đỉnh ngăn xếp (`push`) và cộng lại số lượng vào kho.
+   - Kiểm tra người trả có đúng đang mượn mã sách đó trong `dang_muon` hay không; nếu hợp lệ thì cộng lại số lượng vào kho và đẩy bản ghi kèm thời gian trả lên đỉnh ngăn xếp (`push`).
    - Lấy/xem lượt trả gần nhất (`pop`).
    - Xem toàn bộ lịch sử trả sách từ gần nhất trở về trước.
 
 4. **Quản lý danh mục theo mã (`CayBST` – Cây nhị phân tìm kiếm)**
-   - Tìm kiếm nhanh theo mã sách kèm hiển thị số bước so sánh thực tế.
+   - Thêm nút và tìm kiếm theo mã sách bằng vòng lặp (tránh lỗi `RecursionError` khi cây bị lệch với dữ liệu lớn), hiển thị số bước so sánh thực tế.
    - Xóa nút theo mã (xử lý đủ 3 trường hợp: 0 con, 1 con, 2 con).
    - Duyệt cây theo 3 thứ tự: `Inorder (LNR)` (in ra mã tăng dần), `Preorder (NLR)` và `Postorder (LRN)`.
 
@@ -73,17 +73,19 @@ Sau khi chạy, chọn các phím từ `1` đến `5` tương ứng với từng
 
 ## Tóm tắt độ phức tạp
 
-| Cấu trúc / Thuật toán | Thao tác chính | Trung bình | Xấu nhất |
-| :--- | :--- | :---: | :---: |
-| Danh sách liên kết đơn | Thêm cuối / Tìm / Xóa | `O(n)` | `O(n)` |
-| Queue (Linked List) | Enqueue / Dequeue | `O(1)` | `O(1)` |
-| Stack (Linked List) | Push / Pop | `O(1)` | `O(1)` |
-| Cây BST | Thêm / Tìm / Xóa theo mã | `O(log n)` | `O(n)` |
-| Cây BST | Duyệt In / Pre / Postorder | `O(n)` | `O(n)` |
-| Bubble Sort | Sắp xếp mảng | `O(n²)` | `O(n²)` |
-| Selection Sort | Sắp xếp mảng | `O(n²)` | `O(n²)` |
-| Insertion Sort | Sắp xếp mảng | `O(n²)` | `O(n²)` |
-| Merge Sort (tự đề xuất) | Sắp xếp mảng | `O(n log n)` | `O(n log n)` |
+| Cấu trúc / Thuật toán | Thao tác chính | Tốt nhất | Trung bình | Xấu nhất | Bộ nhớ phụ |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| Danh sách liên kết đơn | Thêm cuối / Tìm / Xóa | `O(1)` | `O(n)` | `O(n)` | `O(1)` |
+| Queue (Linked List) | Enqueue / Dequeue | `O(1)` | `O(1)` | `O(1)` | `O(1)` |
+| Stack (Linked List) | Push / Pop | `O(1)` | `O(1)` | `O(1)` | `O(1)` |
+| Cây BST | Thêm / Tìm / Xóa theo mã | `O(1)` | `O(log n)` | `O(n)` | `O(1)` / `O(h)` |
+| Cây BST | Duyệt In / Pre / Postorder | `O(n)` | `O(n)` | `O(n)` | `O(h)` |
+| Bubble Sort | Sắp xếp mảng | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` |
+| Selection Sort | Sắp xếp mảng | `O(n²)` | `O(n²)` | `O(n²)` | `O(1)` |
+| Insertion Sort | Sắp xếp mảng | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` |
+| Merge Sort (tự đề xuất) | Sắp xếp mảng | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(n)` |
+
+*Ghi chú:* Riêng thêm cuối luôn là `O(n)` khi danh sách không rỗng vì không dùng con trỏ `tail`; `O(1)` tốt nhất chỉ áp dụng cho tìm và xóa ở đầu danh sách.
 
 ## Ghi chú
 
